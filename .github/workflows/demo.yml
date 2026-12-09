@@ -7,17 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow imageio imageio-ffmpeg
+      - run: pip install -q pillow numpy imageio imageio-ffmpeg
       - run: |
           python3 - << 'PY'
           from PIL import Image, ImageDraw
-          import imageio.v2 as imageio
-          slides=[('PulseBoard','CMC Market Pulse Dashboard'),('CoinMarketCap API','GET /v1/cryptocurrency/listings/latest'),('Pulse score','Advancers, price, 24h change, market cap'),('Live demo','gameshopbd21.github.io/pulseboard-cmc')]
+          import numpy as np, imageio.v2 as imageio
+          slides=[('PulseBoard','CMC Market Pulse Dashboard'),('CoinMarketCap API','GET /v1/cryptocurrency/listings/latest'),('Pulse score','Advancers price 24h change market cap'),('Live demo','gameshopbd21.github.io/pulseboard-cmc')]
           w=imageio.get_writer('demo.mp4',fps=2,codec='libx264')
           for title,sub in slides:
               img=Image.new('RGB',(1280,720),(11,18,32)); d=ImageDraw.Draw(img)
               d.text((80,260),title,fill=(245,158,11)); d.text((80,330),sub,fill=(229,231,235))
-              for _ in range(6): w.append_data(img)
+              for _ in range(6): w.append_data(np.array(img))
           w.close()
           PY
       - run: |
